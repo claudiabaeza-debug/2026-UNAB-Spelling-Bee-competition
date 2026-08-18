@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>12° UNAB Interescolar de Spelling Bee 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #d97706;
+            --bg-main: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --accent-green: #10b981;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+            --radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding-bottom: 60px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: white;
+            padding: 2.5rem 1rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            position: relative;
+        }
+
+        .badge {
+            background-color: #f59e0b;
+            color: #78350f;
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 0.35rem 1rem;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 0.75rem;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            color: #94a3b8;
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        /* Controls / Audio Panel */
+        .audio-settings-bar {
+            max-width: 1100px;
+            margin: -25px auto 2rem;
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 1.25rem 1.5rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid var(--border-color);
+            position: relative;
+            z-index: 10;
+        }
+
+        .setting-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .setting-group select, .setting-group input {
+            padding: 0.5rem 0.8rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background-color: #f1f5f9;
+            font-family: inherit;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            outline: none;
+            cursor: pointer;
+        }
+
+        .speed-val {
+            min-width: 45px;
+            text-align: right;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            max-width: 1100px;
+            margin: 0 auto 1.5rem;
+            padding: 0 1rem;
+        }
+
+        .tab-btn {
+            background: white;
+            border: 1px solid var(--border-color);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        }
+
+        /* Container & Views */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Search Bar */
+        .search-container {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 1rem 1.25rem 1rem 3.25rem;
+            font-size: 1.1rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: white;
+            box-shadow: var(--shadow);
+            outline: none;
+            font-family: inherit;
+        }
+
+        .search-container i {
+            position: absolute;
+            left: 1.25rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 1.2rem;
+        }
+
+        /* Word Grid */
+        .words-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .word-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .word-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+            border-color: #cbd5e1;
+        }
+
+        .word-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .word-num {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #94a3b8;
+            background: #f1f5f9;
+            padding: 0.25rem 0.5rem;
+            border-radius: 6px;
+            min-width: 42px;
+            text-align: center;
+        }
+
+        .word-text {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .btn-audio {
+            background-color: #eff6ff;
+            color: var(--primary);
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .btn-audio:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: scale(1.08);
+        }
+
+        .btn-audio.playing {
+            animation: pulse 1s infinite;
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Alphabet View */
+        .alphabet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 1rem;
+        }
+
+        .letter-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.25rem 1rem;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .letter-char {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .letter-phonetic {
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            background: #f8fafc;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            width: 100%;
+        }
+
+        /* Quiz / Practice Mode */
+        .quiz-container {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2.5rem 2rem;
+            box-shadow: var(--shadow);
+            max-width: 650px;
+            margin: 1rem auto;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .quiz-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .quiz-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .quiz-audio-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            font-size: 2.5rem;
+            margin: 0 auto 2rem;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .quiz-audio-btn:hover {
+            transform: scale(1.08);
+            background-color: var(--primary-dark);
+        }
+
+        .quiz-input-group {
+            display: flex;
+            gap: 0.75rem;
+            max-width: 450px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .quiz-input {
+            flex: 1;
+            padding: 1rem;
+            font-size: 1.25rem;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            text-align: center;
+            font-family: inherit;
+            font-weight: 700;
+            outline: none;
+            letter-spacing: 1px;
+        }
+
+        .quiz-input:focus {
+            border-color: var(--primary);
+        }
+
+        .quiz-btn {
+            background: var(--text-main);
+            color: white;
+            border: none;
+            padding: 0 1.5rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .quiz-feedback {
+            min-height: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            border-radius: 8px;
+            padding: 0.5rem;
+        }
+
+        .quiz-feedback.correct {
+            color: #065f46;
+            background-color: #d1fae5;
+        }
+
+        .quiz-feedback.incorrect {
+            color: #991b1b;
+            background-color: #fee2e2;
+        }
+
+        .quiz-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .stat-val {
+            color: var(--text-main);
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 640px) {
+            header h1 { font-size: 1.6rem; }
+            .audio-settings-bar { flex-direction: column; align-items: stretch; gap: 1rem; }
+            .setting-group { justify-content: space-between; }
+            .words-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="badge">12° UNAB Interescolar de Spelling Bee 2026</div>
+        <h1>Category A – Intermediate</h1>
+        <p>Lista oficial de 300 palabras con reproducción de audio nativo</p>
+    </header>
+
+    <!-- Bar con configuración global de Voz/Audio -->
+    <div class="audio-settings-bar">
+        <div class="setting-group">
+            <i class="fa-solid fa-microphone-lines" style="color: var(--primary);"></i>
+            <label for="voice-select">Voz de Pronunciación:</label>
+            <select id="voice-select"></select>
+        </div>
+        <div class="setting-group" style="flex: 1; max-width: 280px;">
+            <i class="fa-solid fa-gauge-high" style="color: var(--primary);"></i>
+            <label for="speed-range">Velocidad:</label>
+            <input type="range" id="speed-range" min="0.5" max="1.2" step="0.1" value="0.9">
+            <span class="speed-val" id="speed-val">0.9x</span>
+        </div>
+    </div>
+
+    <!-- Pestañas de Navegación -->
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab('list-tab', this)">
+            <i class="fa-solid fa-list-check"></i> Lista de Palabras (300)
+        </button>
+        <button class="tab-btn" onclick="switchTab('alphabet-tab', this)">
+            <i class="fa-solid fa-font"></i> Abecedario
+        </button>
+        <button class="tab-btn" onclick="switchTab('quiz-tab', this)">
+            <i class="fa-solid fa-gamepad"></i> Modo Práctica
+        </button>
+    </div>
+
+    <div class="container">
+        <!-- PESTAÑA 1: LISTA DE PALABRAS -->
+        <div id="list-tab" class="tab-content active">
+            <div class="search-container">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="search-input" placeholder="Buscar por número o palabra (ej: 001, Abandon, Bicycle)..." oninput="filterWords()">
+            </div>
+            <div class="words-grid" id="words-container">
+                <!-- Se llena mediante JS -->
+            </div>
+        </div>
+
+        <!-- PESTAÑA 2: ABECEDARIO -->
+        <div id="alphabet-tab" class="tab-content">
+            <div class="alphabet-grid" id="alphabet-container">
+                <!-- Se llena mediante JS -->
+            </div>
+        </div>
+
+        <!-- PESTAÑA 3: MODO PRÁCTICA DE ORTOGRAFÍA -->
+        <div id="quiz-tab" class="tab-content">
+            <div class="quiz-container">
+                <div class="quiz-title">Práctica de Deletreo</div>
+                <div class="quiz-subtitle">Escucha la palabra y escríbela correctamente.</div>
+
+                <button class="quiz-audio-btn" id="quiz-speak-btn" onclick="playQuizWord()">
+                    <i class="fa-solid fa-volume-high"></i>
+                </button>
+
+                <form onsubmit="checkQuizAnswer(event)">
+                    <div class="quiz-input-group">
+                        <input type="text" id="quiz-input" class="quiz-input" placeholder="Escribe la palabra aquí..." autocomplete="off">
+                        <button type="submit" class="quiz-btn">Verificar</button>
+                    </div>
+                </form>
+
+                <div class="quiz-feedback" id="quiz-feedback"></div>
+
+                <div class="quiz-stats">
+                    <div>Correctas: <span class="stat-val" id="stat-correct" style="color: var(--accent-green);">0</span></div>
+                    <div>Intentos: <span class="stat-val" id="stat-total">0</span></div>
+                    <div>Palabra actual: <span class="stat-val" id="stat-num">#---</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Datos de Palabras (001 - 300)
+        const rawWords = [
+            "001 Abandon", "002 Abruptly", "003 Accurate", "004 Allergic", "005 Amazed", "006 Ambitious",
+            "007 Amphibian", "008 Antenna", "009 Apology", "010 Arrogant", "011 Aviation", "012 Background",
+            "013 Backpack", "014 Bagpipe", "015 Bakery", "016 Barbecue", "017 Barber", "018 Barefoot",
+            "019 Basement", "020 Bench", "021 Beverage", "022 Bicycle", "023 Billboard", "024 Blizzard",
+            "025 Bookworm", "026 Boycott", "027 Bracelet", "028 Briefcase", "029 Brilliant", "030 Broccoli",
+            "031 Butterscotch", "032 Cabbage", "033 Cafeteria", "034 Candle", "035 Canteen", "036 Caravan",
+            "037 Cartoon", "038 Caterpillar", "039 Ceiling", "040 Chimney", "041 Climate", "042 Cloudy",
+            "043 Collection", "044 Companion", "045 Competitive", "046 Complaint", "047 Conductor", "048 Cooking",
+            "049 Cooperate", "050 Coffee", "051 Cough", "052 Cricket", "053 Criminal", "054 Crowd",
+            "055 Crumpet", "056 Cucumber", "057 Customer", "058 Cutlery", "059 Cyclist", "060 Dandelion",
+            "061 Daughter", "062 Decision", "063 Delicacy", "064 Demolition", "065 Deodorant", "066 Dessert",
+            "067 Detention", "068 Developer", "069 Diamond", "070 Difficult", "071 Dilemma", "072 Dimension",
+            "073 Distinctive", "074 Dollar", "075 Dough", "076 Drought", "077 Earthquake", "078 Eggplant",
+            "079 Elderly", "080 Emerge", "081 Emotional", "082 Emperor", "083 Entrance", "084 Envelope",
+            "085 Estimate", "086 Eternity", "087 Exercise", "088 Explanation", "089 Explosive", "090 Farewell",
+            "091 Faucet", "092 Feather", "093 Ferocious", "094 Firefighter", "095 Flattery", "096 Flexible",
+            "097 Forbidden", "098 Forgive", "099 Formalize", "100 Fortune", "101 Fragile", "102 Fragrance",
+            "103 Freckle", "104 Freezing", "105 Frequently", "106 Frivolous", "107 Frozen", "108 Furious",
+            "109 Furniture", "110 Garment", "111 Generosity", "112 Genuine", "113 Geometric", "114 Ginger",
+            "115 Glimpse", "116 Glucose", "117 Gradual", "118 Granola", "119 Greedy", "120 Grocery",
+            "121 Groove", "122 Grumbling", "123 Guardian", "124 Gymnastics", "125 Hairstyle", "126 Handcuff",
+            "127 Harmonious", "128 Hazelnut", "129 Headphones", "130 Historical", "131 Homework", "132 Horizon",
+            "133 Hospitality", "134 Humane", "135 Iceberg", "136 Illusion", "137 Imagery", "138 Incentive",
+            "139 Ingredient", "140 Integrity", "141 Intellect", "142 Introverted", "143 Invisible", "144 Island",
+            "145 Isolation", "146 Janitor", "147 January", "148 Jealousy", "149 Jewel", "150 Journal",
+            "151 Journey", "152 Jumbo", "153 Kangaroo", "154 Keyboard", "155 Keyhole", "156 Kindergarten",
+            "157 Knuckle", "158 Lactose", "159 Ladybug", "160 Landmark", "161 Lantern", "162 Lawyer",
+            "163 Legacy", "164 Lettuce", "165 Lifeguard", "166 Lifetime", "167 Listener", "168 Literacy",
+            "169 Lounge", "170 Luggage", "171 Magician", "172 Magnificent", "173 Major", "174 Manufacture",
+            "175 Marathon", "176 Marine", "177 Maximum", "178 Mayor", "179 Mechanic", "180 Mellow",
+            "181 Melodramatic", "182 Merchandise", "183 Migraine", "184 Militant", "185 Minority", "186 Miraculous",
+            "187 Mischief", "188 Misconception", "189 Misinterpret", "190 Missile", "191 Moisture", "192 Monarch",
+            "193 Motorcycle", "194 Monumental", "195 Moose", "196 Mosquito", "197 Mouth", "198 Mundane",
+            "199 Muscular", "200 Myself", "201 Napkin", "202 Navigator", "203 Necklace", "204 Neighbor",
+            "205 Nephew", "206 Niece", "207 Normative", "208 Nourish", "209 Novelist", "210 Orchestra",
+            "211 Organic", "212 Ornament", "213 Outrageous", "214 Pamper", "215 Parasite", "216 Parsley",
+            "217 Passenger", "218 Pattern", "219 Pedigree", "220 Penguin", "221 Peppermint", "222 Perfume",
+            "223 Permission", "224 Perplex", "225 Pharmacy", "226 Photograph", "227 Piece", "228 Pigeon",
+            "229 Playground", "230 Pleasant", "231 Plumbing", "232 Postpone", "233 Powder", "234 Priority",
+            "235 Privacy", "236 Problem", "237 Publish", "238 Puppet", "239 Puzzle", "240 Quack",
+            "241 Raspberry", "242 Recipient", "243 Recyclable", "244 Reflect", "245 Reliable", "246 Religious",
+            "247 Remedial", "248 Respect", "249 Restaurant", "250 Result", "251 Ribbon", "252 Routine",
+            "253 Satellite", "254 Satisfactory", "255 Sawdust", "256 Scenery", "257 Scheme", "258 Science",
+            "259 Scientist", "260 Sedentary", "261 Shadow", "262 Shopaholic", "263 Shortfall", "264 Shoulder",
+            "265 Shrugged", "266 Skateboard", "267 Skeleton", "268 Snore", "269 Software", "270 Sparkle",
+            "271 Standard", "272 Stark", "273 Stomach", "274 Stubborn", "275 Suitcase", "276 Sunflower",
+            "277 Swallow", "278 Swipe", "279 Synthetic", "280 Tangible", "281 Tasteless", "282 Teaspoon",
+            "283 Timber", "284 Toddler", "285 Tolerable", "286 Tooth", "287 Toothbrush", "288 Toughness",
+            "289 Ugliness", "290 Umbrella", "291 Understand", "292 Vacuum", "293 Vegetable", "294 Venomous",
+            "295 Volcano", "296 Voluntary", "297 Weakness", "298 Whistle", "299 Wildcat", "300 Wilderness"
+        ];
+
+        const alphabetList = [
+            { letter: "A", phonetic: "/ei/" }, { letter: "B", phonetic: "/bi/" },
+            { letter: "C", phonetic: "/si/" }, { letter: "D", phonetic: "/di/" },
+            { letter: "E", phonetic: "/i/" },  { letter: "F", phonetic: "/ef/" },
+            { letter: "G", phonetic: "/yi/" }, { letter: "H", phonetic: "/eich/" },
+            { letter: "I", phonetic: "/ai/" }, { letter: "J", phonetic: "/yei/" },
+            { letter: "K", phonetic: "/key/" },{ letter: "L", phonetic: "/el/" },
+            { letter: "M", phonetic: "/em/" }, { letter: "N", phonetic: "/en/" },
+            { letter: "O", phonetic: "/ou/" }, { letter: "P", phonetic: "/pi/" },
+            { letter: "Q", phonetic: "/kiu/" },{ letter: "R", phonetic: "/ar/" },
+            { letter: "S", phonetic: "/es/" }, { letter: "T", phonetic: "/ti/" },
+            { letter: "U", phonetic: "/iu/" }, { letter: "V", phonetic: "/vi/" },
+            { letter: "W", phonetic: "/doubl iu/" }, { letter: "X", phonetic: "/eks/" },
+            { letter: "Y", phonetic: "/uai/" }, { letter: "Z", phonetic: "/zed / zee/" }
+        ];
+
+        // Parse list into objects
+        const wordData = rawWords.map(item => {
+            const num = item.substring(0, 3);
+            const word = item.substring(3);
+            return { num, word };
+        });
+
+        // Web Speech API Variables
+        const synth = window.speechSynthesis;
+        let voices = [];
+        let selectedVoice = null;
+
+        // Initialize Speech Voices
+        function initVoices() {
+            voices = synth.getVoices().filter(v => v.lang.startsWith('en'));
+            const voiceSelect = document.getElementById('voice-select');
+            voiceSelect.innerHTML = '';
+
+            if (voices.length === 0) {
+                const opt = document.createElement('option');
+                opt.textContent = "Voz por defecto del sistema (EN)";
+                voiceSelect.appendChild(opt);
+                return;
+            }
+
+            voices.forEach((voice, index) => {
+                const option = document.createElement('option');
+                option.value = index;
+                option.textContent = `${voice.name} (${voice.lang})`;
+                if (voice.default || voice.name.includes("US") || voice.name.includes("Google US")) {
+                    option.selected = true;
+                    selectedVoice = voice;
+                }
+                voiceSelect.appendChild(option);
+            });
+
+            if (!selectedVoice && voices.length > 0) {
+                selectedVoice = voices[0];
+            }
+        }
+
+        if (speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = initVoices;
+        }
+
+        document.getElementById('voice-select').addEventListener('change', (e) => {
+            selectedVoice = voices[e.target.value] || null;
+        });
+
+        const speedRange = document.getElementById('speed-range');
+        const speedVal = document.getElementById('speed-val');
+        speedRange.addEventListener('input', (e) => {
+            speedVal.textContent = parseFloat(e.target.value).toFixed(1) + 'x';
+        });
+
+        // Pronounce function
+        function speak(text, btnElement = null) {
+            if (synth.speaking) {
+                synth.cancel();
+            }
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = parseFloat(speedRange.value);
+            if (selectedVoice) {
+                utterance.voice = selectedVoice;
+            } else {
+                utterance.lang = 'en-US';
+            }
+
+            if (btnElement) {
+                btnElement.classList.add('playing');
+                utterance.onend = () => btnElement.classList.remove('playing');
+                utterance.onerror = () => btnElement.classList.remove('playing');
+            }
+
+            synth.speak(utterance);
+        }
+
+        // Render Words Grid
+        function renderWords(items) {
+            const container = document.getElementById('words-container');
+            container.innerHTML = '';
+
+            items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'word-card';
+                card.innerHTML = `
+                    <div class="word-info">
+                        <span class="word-num">${item.num}</span>
+                        <span class="word-text">${item.word}</span>
+                    </div>
+                    <button class="btn-audio" title="Escuchar pronunciación" onclick="speak('${item.word}', this)">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Filter Words
+        function filterWords() {
+            const query = document.getElementById('search-input').value.toLowerCase().trim();
+            const filtered = wordData.filter(item => 
+                item.word.toLowerCase().includes(query) || item.num.includes(query)
+            );
+            renderWords(filtered);
+        }
+
+        // Render Alphabet
+        function renderAlphabet() {
+            const container = document.getElementById('alphabet-container');
+            container.innerHTML = '';
+
+            alphabetList.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'letter-card';
+                card.innerHTML = `
+                    <div class="letter-char">${item.letter}</div>
+                    <div class="letter-phonetic">${item.phonetic}</div>
+                    <button class="btn-audio" style="margin-top:0.5rem;" title="Escuchar letra" onclick="speak('${item.letter}', this)">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Navigation Switcher
+        function switchTab(tabId, btn) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            btn.classList.add('active');
+
+            if (tabId === 'quiz-tab' && !currentQuizItem) {
+                nextQuizWord();
+            }
+        }
+
+        // Quiz State
+        let currentQuizItem = null;
+        let quizCorrectCount = 0;
+        let quizTotalCount = 0;
+
+        function nextQuizWord() {
+            const randomIndex = Math.floor(Math.random() * wordData.length);
+            currentQuizItem = wordData[randomIndex];
+            document.getElementById('stat-num').textContent = `#${currentQuizItem.num}`;
+            document.getElementById('quiz-input').value = '';
+            document.getElementById('quiz-feedback').textContent = '';
+            document.getElementById('quiz-feedback').className = 'quiz-feedback';
+            
+            setTimeout(() => {
+                playQuizWord();
+            }, 300);
+        }
+
+        function playQuizWord() {
+            if (currentQuizItem) {
+                speak(currentQuizItem.word, document.getElementById('quiz-speak-btn'));
+            }
+        }
+
+        function checkQuizAnswer(e) {
+            e.preventDefault();
+            if (!currentQuizItem) return;
+
+            const input = document.getElementById('quiz-input').value.trim().toLowerCase();
+            const targetWord = currentQuizItem.word.toLowerCase();
+            const feedback = document.getElementById('quiz-feedback');
+
+            quizTotalCount++;
+
+            if (input === targetWord) {
+                quizCorrectCount++;
+                feedback.textContent = `¡Correcto! (${currentQuizItem.word})`;
+                feedback.className = 'quiz-feedback correct';
+                setTimeout(nextQuizWord, 1500);
+            } else {
+                feedback.textContent = `Incorrecto. Era: "${currentQuizItem.word}"`;
+                feedback.className = 'quiz-feedback incorrect';
+            }
+
+            document.getElementById('stat-correct').textContent = quizCorrectCount;
+            document.getElementById('stat-total').textContent = quizTotalCount;
+        }
+
+        // Initial Load
+        window.addEventListener('DOMContentLoaded', () => {
+            initVoices();
+            renderWords(wordData);
+            renderAlphabet();
+        });
+    </script>
+</body>
+</html>
+```eof
+
+He preparado para ti la aplicación interactiva de la lista de palabras del **12° UNAB Interescolar de Spelling Bee 2026**. ¡Puedes probarla y usarla para estudiar de inmediato!
